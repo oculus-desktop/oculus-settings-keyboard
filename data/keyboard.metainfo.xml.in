@@ -9,35 +9,35 @@
   <icon type="stock">preferences-desktop-keyboard</icon>
   <name>Keyboard Settings</name>
   <summary>Configure keyboard behavior, layouts, and shortcuts</summary>
+  <description>
+    <p>Based on upstream work by elementary, Inc.</p>
+  </description>
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/elementary/settings-keyboard/8.1.0/data/screenshot-layout.png</image>
+      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-settings-keyboard/HEAD/data/screenshot-layout.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/settings-keyboard/8.1.0/data/screenshot-input-method.png</image>
+      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-settings-keyboard/HEAD/data/screenshot-input-method.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/settings-keyboard/8.1.0/data/screenshot-shortcuts.png</image>
+      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-settings-keyboard/HEAD/data/screenshot-shortcuts.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/settings-keyboard/8.1.0/data/screenshot-behavior.png</image>
+      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-settings-keyboard/HEAD/data/screenshot-behavior.png</image>
     </screenshot>
   </screenshots>
 
   <content_rating type="oars-1.1" />
 
-  <url type="homepage">https://elementary.io/</url>
-  <url type="bugtracker">https://github.com/elementary/settings-keyboard/issues</url>
-  <url type="donation">https://elementary.io/get-involved#funding</url>
-  <url type="help">https://github.com/elementary/settings-keyboard/discussions</url>
-  <url type="translate">https://l10n.elementary.io/engage/switchboard/</url>
+  <url type="homepage">https://oculusdesktop.com/</url>
+  <url type="bugtracker">https://github.com/oculus-desktop/os-image/issues</url>
+  <url type="help">https://oculusdesktop.com/help</url>
 
-  <developer id="org.elementaryos">
-    <name>elementary, Inc.</name>
+  <developer id="com.oculusdesktop">
+    <name>Oculus Desktop Project</name>
   </developer>
-  <project_group>elementary</project_group>
-  <update_contact>contact_at_elementary.io</update_contact>
+  <project_group>Oculus Desktop</project_group>
 
   <releases>
     <release version="8.1.1" date="2026-04-03" urgency="medium">
@@ -49,7 +49,7 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/triage/issues/940">IBus notification when a user logs in</issue>
+        <issue>IBus notification when a user logs in</issue>
       </issues>
     </release>
 
@@ -61,11 +61,11 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/15">Add standard system shortcuts to list of conflicts</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/19">Add entries in "applications" shortcut section for all default applications</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/74">Application Keyboard Shortcut that opens Files (but not Home folder in Files)</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/161">Graphical way to add apps to Shortcuts → Applications</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/525">Blank line when removing custom shortcuts</issue>
+        <issue>Add standard system shortcuts to list of conflicts</issue>
+        <issue>Add entries in "applications" shortcut section for all default applications</issue>
+        <issue>Application Keyboard Shortcut that opens Files (but not Home folder in Files)</issue>
+        <issue>Graphical way to add apps to Shortcuts → Applications</issue>
+        <issue>Blank line when removing custom shortcuts</issue>
       </issues>
     </release>
 
@@ -99,11 +99,11 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/434">Media keys no longer assignable</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/439">Keyboard / Input Method / Switch engines setting should default to Disabled</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/472">Free up the Super key </issue>
-        <issue url="https://github.com/elementary/triage/issues/18">Strange behavior with ctrl + shift + e shortcut</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/238">Plugin takes long time to open</issue>
+        <issue>Media keys no longer assignable</issue>
+        <issue>Keyboard / Input Method / Switch engines setting should default to Disabled</issue>
+        <issue>Free up the Super key </issue>
+        <issue>Strange behavior with ctrl + shift + e shortcut</issue>
+        <issue>Plugin takes long time to open</issue>
       </issues>
     </release>
 
@@ -118,8 +118,8 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/wingpanel-indicator-keyboard/issues/108">Keyboard layout does not change properly</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/430">Cannot set "PrintScreen" as a shortcut for any command</issue>
+        <issue>Keyboard layout does not change properly</issue>
+        <issue>Cannot set "PrintScreen" as a shortcut for any command</issue>
       </issues>
     </release>
 
@@ -132,10 +132,10 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/191">Expose typing delays from a11y</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/192">Expose "fast typing" settings from a11y</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/193">Expose modifier key settings</issue>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/389">Add specific sections link for Keyboard Shortcuts</issue>
+        <issue>Expose typing delays from a11y</issue>
+        <issue>Expose "fast typing" settings from a11y</issue>
+        <issue>Expose modifier key settings</issue>
+        <issue>Add specific sections link for Keyboard Shortcuts</issue>
       </issues>
     </release>
 
@@ -147,7 +147,7 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/settings-keyboard/issues/426">Potential crash from missing settings schema</issue>
+        <issue>Potential crash from missing settings schema</issue>
       </issues>
     </release>
 
