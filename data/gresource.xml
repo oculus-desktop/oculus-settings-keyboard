@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/io/elementary/settings/keyboard">
+  <gresource prefix="/com/oculusdesktop/settings/keyboard">
     <file compressed="true">Behavior.css</file>
-    <file alias="io.elementary.settings.keyboard.applications.svg" compressed="true">applications.svg</file>
-    <file alias="io.elementary.settings.keyboard.windows.svg" compressed="true">windows.svg</file>
+    <file alias="com.oculusdesktop.settings.keyboard.applications.svg" compressed="true">applications.svg</file>
+    <file alias="com.oculusdesktop.settings.keyboard.windows.svg" compressed="true">windows.svg</file>
   </gresource>
 </gresources>

@@ -65,7 +65,7 @@ namespace Keyboard.Shortcuts {
             list_store = new GLib.ListStore (typeof (Keyboard.Shortcuts.Action));
 
             windows_group = Group ();
-            windows_group.icon_name = "io.elementary.settings.keyboard.windows";
+            windows_group.icon_name = "com.oculusdesktop.settings.keyboard.windows";
             windows_group.label = _("Windows");
             add_action (SectionID.WINDOWS, Schema.WM, _("Close"), "close");
             add_action (SectionID.WINDOWS, Schema.WM, _("Lower"), "lower");
@@ -132,7 +132,7 @@ namespace Keyboard.Shortcuts {
             add_action (SectionID.SCREENSHOTS, Schema.GALA, _("Copy an area to clipboard"), "area-screenshot-clip");
 
             launchers_group = Group ();
-            launchers_group.icon_name = "io.elementary.settings.keyboard.applications";
+            launchers_group.icon_name = "com.oculusdesktop.settings.keyboard.applications";
             launchers_group.label = _("Applications");
             add_action (SectionID.APPS, Schema.MEDIA, _("Email"), "email");
             add_action (SectionID.APPS, Schema.MEDIA, _("Home Folder"), "home");

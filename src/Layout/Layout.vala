@@ -79,7 +79,7 @@ public class Keyboard.LayoutPage.Page : Gtk.Box {
             overlay_key_combo
         );
 
-        string? cheatsheet_path = Environment.find_program_in_path ("io.elementary.shortcut-overlay");
+        string? cheatsheet_path = Environment.find_program_in_path ("com.oculusdesktop.shortcut-overlay");
         if (cheatsheet_path != null) {
             overlay_key_combo.append_text (_("Shortcut Overlay"));
         }
@@ -193,13 +193,13 @@ public class Keyboard.LayoutPage.Page : Gtk.Box {
             case "":
                 overlay_key_combo.active = 0;
                 break;
-            case "io.elementary.wingpanel --toggle-indicator=app-launcher":
+            case "com.oculusdesktop.wingpanel --toggle-indicator=app-launcher":
                 overlay_key_combo.active = 1;
                 break;
             case MULTITASKING_VIEW_COMMAND:
                 overlay_key_combo.active = 2;
                 break;
-            case "io.elementary.shortcut-overlay":
+            case "com.oculusdesktop.shortcut-overlay":
                 overlay_key_combo.active = 3;
                 break;
         }
@@ -210,11 +210,11 @@ public class Keyboard.LayoutPage.Page : Gtk.Box {
             if (combo_active == 0) {
                 gala_behavior_settings.set_string ("overlay-action", "");
             } else if (combo_active == 1) {
-                gala_behavior_settings.set_string ("overlay-action", "io.elementary.wingpanel --toggle-indicator=app-launcher");
+                gala_behavior_settings.set_string ("overlay-action", "com.oculusdesktop.wingpanel --toggle-indicator=app-launcher");
             } else if (combo_active == 2) {
                 gala_behavior_settings.set_string ("overlay-action", MULTITASKING_VIEW_COMMAND);
             } else if (combo_active == 3) {
-                gala_behavior_settings.set_string ("overlay-action", "io.elementary.shortcut-overlay");
+                gala_behavior_settings.set_string ("overlay-action", "com.oculusdesktop.shortcut-overlay");
             }
         });
     }

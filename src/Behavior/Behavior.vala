@@ -20,7 +20,7 @@ public class Keyboard.Behaviour.Page : Gtk.Box {
         onscreen_keyboard_grid.attach (onscreen_keyboard_switch, 1, 0, 1, 2);
 
         var scale_provider = new Gtk.CssProvider ();
-        scale_provider.load_from_resource ("/io/elementary/settings/keyboard/Behavior.css");
+        scale_provider.load_from_resource ("/com/oculusdesktop/settings/keyboard/Behavior.css");
 
         Gtk.StyleContext.add_provider_for_display (
             Gdk.Display.get_default (),
