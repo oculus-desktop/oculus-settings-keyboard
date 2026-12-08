@@ -137,7 +137,7 @@ namespace Keyboard.Shortcuts {
             add_action (SectionID.APPS, Schema.MEDIA, _("Email"), "email");
             add_action (SectionID.APPS, Schema.MEDIA, _("Home Folder"), "home");
             add_action (SectionID.APPS, Schema.MEDIA, _("Music"), "media");
-            add_action (SectionID.APPS, Schema.MEDIA, _("Terminal"), "terminal");
+            add_action (SectionID.APPS, Schema.GALA, _("Terminal"), "terminal");
             add_action (SectionID.APPS, Schema.MEDIA, _("Internet Browser"), "www");
             add_action (SectionID.APPS, Schema.DOCK, _("Launch first dock item"), "launch-dock-1");
             add_action (SectionID.APPS, Schema.DOCK, _("Launch second dock item"), "launch-dock-2");
