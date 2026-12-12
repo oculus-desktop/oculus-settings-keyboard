@@ -89,6 +89,24 @@ namespace Keyboard.Shortcuts {
             add_action (SectionID.WINDOWS, Schema.WM, _("Move to display below"), "move-to-monitor-down");
             add_action (SectionID.WINDOWS, Schema.WM, _("Move to right display"), "move-to-monitor-right");
             add_action (SectionID.WINDOWS, Schema.WM, _("Move to left display"), "move-to-monitor-left");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Toggle Auto-Tiling"), "tiling-toggle");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Float or tile window"), "tiling-float");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Flip tile split"), "tiling-flip");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Stack window with neighbor"), "tiling-stack");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Next window in stack"), "tiling-stack-next");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Previous window in stack"), "tiling-stack-previous");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Focus tile left"), "tiling-focus-left");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Focus tile right"), "tiling-focus-right");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Focus tile up"), "tiling-focus-up");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Focus tile down"), "tiling-focus-down");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Move tile left"), "tiling-move-left");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Move tile right"), "tiling-move-right");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Move tile up"), "tiling-move-up");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Move tile down"), "tiling-move-down");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Resize tile left"), "tiling-resize-left");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Resize tile right"), "tiling-resize-right");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Resize tile up"), "tiling-resize-up");
+            add_action (SectionID.WINDOWS, Schema.GALA, _("Resize tile down"), "tiling-resize-down");
 
             workspaces_group = Group ();
             workspaces_group.icon_name = "preferences-desktop-workspaces";
