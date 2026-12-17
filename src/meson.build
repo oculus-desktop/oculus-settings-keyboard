@@ -72,6 +72,7 @@ shared_module(
         dependency('libxml-2.0'),
         posix_dep,
         ibus_dep,
+        dependency('oculusdevices-1'),
         switchboard_dep
     ],
     install: true,

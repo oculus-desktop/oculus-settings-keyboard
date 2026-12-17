@@ -226,6 +226,8 @@ public class Keyboard.Behaviour.Page : Gtk.Box {
         box.append (bouncekeys_grid);
         box.append (slowkeys_grid);
         box.append (events_box);
+        // What the connected keyboards can do beyond this, and adding devices to their receiver
+        box.append (new OculusDevices.SettingsBox.keyboard ());
         box.append (entry_test);
 
         var clamp = new Adw.Clamp () {
