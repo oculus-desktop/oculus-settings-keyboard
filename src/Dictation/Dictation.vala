@@ -17,6 +17,8 @@ public class Keyboard.Dictation.Page : Gtk.Box {
     private Gtk.Label status_label;
     private Gtk.ProgressBar progress;
     private Gtk.Button retry_button;
+    private bool allow_metered = false;
+    private int metered_megabytes = 0;
     private bool busy = false;
     private bool updating = false;
 
@@ -156,6 +158,8 @@ public class Keyboard.Dictation.Page : Gtk.Box {
             }
         });
         retry_button.clicked.connect (() => {
+            // "Download Anyway" after the metered-connection notice; "Try Again" otherwise
+            allow_metered = metered_megabytes > 0;
             on_switch.active = false;
             on_switch.active = true;
         });
@@ -205,6 +209,8 @@ public class Keyboard.Dictation.Page : Gtk.Box {
         }
         busy = true;
         retry_button.visible = false;
+        retry_button.label = _("Try Again");
+        metered_megabytes = 0;
         show_status (_("Checking the speech models…"));
         try {
             var status = Json.from_string (yield run ({ "oculus-myna-models", "status" })).get_object ();
@@ -223,7 +229,12 @@ public class Keyboard.Dictation.Page : Gtk.Box {
         } catch (Error e) {
             progress.visible = false;
             set_active (false);
-            show_status (_("Dictation could not be turned on: %s").printf (e.message), true);
+            if (metered_megabytes > 0) {
+                show_status (_("You're on a metered connection. The speech models are about %d MB.").printf (metered_megabytes));
+                retry_button.label = _("Download Anyway");
+            } else {
+                show_status (_("Dictation could not be turned on: %s").printf (e.message), true);
+            }
             retry_button.visible = true;
         }
         busy = false;
@@ -234,7 +245,12 @@ public class Keyboard.Dictation.Page : Gtk.Box {
         progress.fraction = 0;
         progress.visible = true;
 
-        var process = new Subprocess (STDOUT_PIPE | STDERR_SILENCE, "oculus-myna-models", "install");
+        var args = new string[] { "oculus-myna-models", "install" };
+        if (allow_metered) {
+            args += "--metered-ok";
+        }
+        metered_megabytes = 0;
+        var process = new Subprocess.newv (args, STDOUT_PIPE | STDERR_SILENCE);
         var reader = new DataInputStream (process.get_stdout_pipe ());
         string? failure = null;
         string? line;
@@ -244,6 +260,9 @@ public class Keyboard.Dictation.Page : Gtk.Box {
                 if (object.has_member ("fraction")) {
                     progress.fraction = object.get_double_member ("fraction");
                 }
+                if (object.has_member ("metered")) {
+                    metered_megabytes = (int) object.get_int_member ("megabytes");
+                }
                 if (object.has_member ("error")) {
                     failure = object.get_string_member ("error");
                 }
@@ -252,6 +271,10 @@ public class Keyboard.Dictation.Page : Gtk.Box {
             }
         }
         yield process.wait_async ();
+        allow_metered = false;
+        if (metered_megabytes > 0) {
+            throw new IOError.FAILED ("metered");
+        }
         if (!process.get_successful ()) {
             throw new IOError.FAILED (failure ?? _("The download did not finish. Check your internet connection."));
         }
