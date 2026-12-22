@@ -13,6 +13,7 @@ config_file = configure_file (
 
 plug_files = files(
     'Behavior/Behavior.vala',
+    'Dictation/Dictation.vala',
     'InputMethod/Installer/aptd-client.vala',
     'InputMethod/Installer/InstallList.vala',
     'InputMethod/Installer/UbuntuInstaller.vala',
@@ -70,6 +71,7 @@ shared_module(
         dependency('gtk4'),
         dependency('libadwaita-1'),
         dependency('libxml-2.0'),
+        dependency('json-glib-1.0'),
         posix_dep,
         ibus_dep,
         dependency('oculusdevices-1'),

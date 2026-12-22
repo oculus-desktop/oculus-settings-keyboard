@@ -34,6 +34,7 @@ public class Keyboard.Plug : Switchboard.Plug {
         settings.set ("input/keyboard/inputmethod", "Input Method");
         settings.set ("input/keyboard/shortcuts", "Shortcuts");
         settings.set ("input/keyboard/shortcuts/custom", "Custom Shortcuts");
+        settings.set ("input/keyboard/dictation", "Dictation");
         Object (category: Category.HARDWARE,
                 code_name: "com.oculusdesktop.settings.keyboard",
                 display_name: _("Keyboard"),
@@ -55,6 +56,9 @@ public class Keyboard.Plug : Switchboard.Plug {
             stack.add_titled (new Keyboard.InputMethodPage.Page (), "inputmethod", _("Input Method"));
             stack.add_titled (new Keyboard.Shortcuts.Page (), "shortcuts", _("Shortcuts"));
             stack.add_titled (new Keyboard.Behaviour.Page (), "behavior", _("Behavior"));
+            if (Keyboard.Dictation.Page.available ()) {
+                stack.add_titled (new Keyboard.Dictation.Page (), "dictation", _("Dictation"));
+            }
 
             var stack_switcher = new Gtk.StackSwitcher () {
                 stack = stack
@@ -102,6 +106,11 @@ public class Keyboard.Plug : Switchboard.Plug {
             case "Behavior":
                 stack.visible_child_name = "behavior";
                 break;
+            case "Dictation":
+                if (stack.get_child_by_name ("dictation") != null) {
+                    stack.visible_child_name = "dictation";
+                }
+                break;
             case "Input Method":
                 stack.visible_child_name = "inputmethod";
                 break;
@@ -131,6 +140,11 @@ public class Keyboard.Plug : Switchboard.Plug {
         search_results.set ("%s → %s → %s".printf (display_name, _("Behavior"), _("Repeat Keys")), "Behavior");
         search_results.set ("%s → %s → %s".printf (display_name, _("Behavior"), _("Slow Keys")), "Behavior");
         search_results.set ("%s → %s → %s".printf (display_name, _("Behavior"), _("Sticky Keys")), "Behavior");
+        if (Keyboard.Dictation.Page.available ()) {
+            search_results.set ("%s → %s".printf (display_name, _("Dictation")), "Dictation");
+            search_results.set ("%s → %s → %s".printf (display_name, _("Dictation"), _("Speech to text")), "Dictation");
+            search_results.set ("%s → %s → %s".printf (display_name, _("Dictation"), _("Language")), "Dictation");
+        }
         return search_results;
     }
 }
