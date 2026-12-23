@@ -157,7 +157,12 @@ namespace Keyboard.Shortcuts {
             add_action (SectionID.APPS, Schema.MEDIA, _("Home Folder"), "home");
             add_action (SectionID.APPS, Schema.MEDIA, _("Music"), "media");
             add_action (SectionID.APPS, Schema.GALA, _("Terminal"), "terminal");
-            add_action (SectionID.APPS, Schema.GALA, _("AI Agent"), "ai-agent");
+            // AI is one per-user switch (Settings, AI): with it off the agent shortcut is not listed at all
+            var ai_schemas = SettingsSchemaSource.get_default ();
+            if (ai_schemas == null || ai_schemas.lookup ("com.oculusdesktop.ai", true) == null
+                || new GLib.Settings ("com.oculusdesktop.ai").get_boolean ("enabled")) {
+                add_action (SectionID.APPS, Schema.GALA, _("AI Agent"), "ai-agent");
+            }
             add_action (SectionID.APPS, Schema.MEDIA, _("Internet Browser"), "www");
             add_action (SectionID.APPS, Schema.DOCK, _("Launch first dock item"), "launch-dock-1");
             add_action (SectionID.APPS, Schema.DOCK, _("Launch second dock item"), "launch-dock-2");
