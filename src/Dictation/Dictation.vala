@@ -22,6 +22,23 @@ public class Keyboard.Dictation.Page : Gtk.Box {
     private bool busy = false;
     private bool updating = false;
 
+    /**
+     * Myna's settings live in one keyfile that its daemon reads, whatever the desktop's own GSettings backend is
+     * (the same path as myna-core's store_path). Writing to dconf instead would change nothing for the daemon.
+     */
+    private static GLib.Settings open_settings () {
+        string config;
+        if (Environment.get_variable ("GSETTINGS_BACKEND") == "keyfile") {
+            config = Environment.get_variable ("XDG_CONFIG_HOME") ?? Path.build_filename (Environment.get_home_dir (), ".config");
+        } else {
+            var common = Environment.get_variable ("SNAP_USER_COMMON") ?? Path.build_filename (Environment.get_home_dir (), "snap", "myna", "common");
+            config = Path.build_filename (common, ".config");
+        }
+        var backend = SettingsBackend.keyfile_settings_backend_new (Path.build_filename (config, "glib-2.0", "settings", "keyfile"), "/", null);
+        var schema = GLib.SettingsSchemaSource.get_default ().lookup (SCHEMA, true);
+        return new GLib.Settings.full (schema, backend, null);
+    }
+
     public static bool available () {
         var source = GLib.SettingsSchemaSource.get_default ();
         return source != null && source.lookup (SCHEMA, true) != null
@@ -84,6 +101,21 @@ public class Keyboard.Dictation.Page : Gtk.Box {
         language_grid.attach (language_header, 0, 0);
         language_grid.attach (language_dropdown, 1, 0);
 
+        var typing_dropdown = new Gtk.DropDown.from_strings ({ _("When you stop speaking"), _("As you speak") }) {
+            halign = END,
+            valign = CENTER,
+            hexpand = true
+        };
+        var typing_header = new Granite.HeaderLabel (_("Typing")) {
+            mnemonic_widget = typing_dropdown,
+            secondary_text = _("As you speak types words while you talk, and uses the graphics card or the processor more, because the Intel NPU only works when you stop.")
+        };
+        var typing_grid = new Gtk.Grid () {
+            column_spacing = 12
+        };
+        typing_grid.attach (typing_header, 0, 0);
+        typing_grid.attach (typing_dropdown, 1, 0);
+
         var sounds_switch = new Gtk.Switch () {
             halign = END,
             valign = CENTER,
@@ -110,6 +142,7 @@ public class Keyboard.Dictation.Page : Gtk.Box {
             sensitive = false
         };
         settings_box.append (language_grid);
+        settings_box.append (typing_grid);
         settings_box.append (sounds_grid);
         settings_box.append (shortcut_header);
 
@@ -133,8 +166,14 @@ public class Keyboard.Dictation.Page : Gtk.Box {
         };
         append (new Gtk.ScrolledWindow () { child = clamp, vexpand = true });
 
-        var settings = new GLib.Settings (SCHEMA);
+        var settings = open_settings ();
         settings.bind ("sounds", sounds_switch, "active", DEFAULT);
+
+        var typing_choice = settings.get_user_value ("streaming-mode");
+        typing_dropdown.selected = typing_choice != null && typing_choice.get_string () == "streaming" ? 1 : 0;
+        typing_dropdown.notify["selected"].connect (() => {
+            settings.set_string ("streaming-mode", typing_dropdown.selected == 1 ? "streaming" : "batch");
+        });
 
         var current = settings.get_string ("language");
         for (int i = 0; i < language_codes.length; i++) {
