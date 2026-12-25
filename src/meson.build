@@ -58,25 +58,27 @@ if(ibus_dep.version().version_compare('>=1.5.19'))
     add_project_arguments(['--define', 'IBUS_1_5_19'], language: 'vala')
 endif
 
+plug_deps = [
+    dependency('glib-2.0'),
+    dependency('gio-2.0'),
+    dependency('gobject-2.0'),
+    dependency('granite-7'),
+    dependency('gtk4'),
+    dependency('libadwaita-1'),
+    dependency('libxml-2.0'),
+    dependency('json-glib-1.0'),
+    posix_dep,
+    ibus_dep,
+    dependency('oculusdevices-1'),
+    switchboard_dep
+]
+
 shared_module(
     meson.project_name(),
     plug_files,
     config_file,
     gresources,
-    dependencies: [
-        dependency('glib-2.0'),
-        dependency('gio-2.0'),
-        dependency('gobject-2.0'),
-        dependency('granite-7'),
-        dependency('gtk4'),
-        dependency('libadwaita-1'),
-        dependency('libxml-2.0'),
-        dependency('json-glib-1.0'),
-        posix_dep,
-        ibus_dep,
-        dependency('oculusdevices-1'),
-        switchboard_dep
-    ],
+    dependencies: plug_deps,
     install: true,
     install_dir : join_paths(switchboard_plugsdir, 'hardware')
 )

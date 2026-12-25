@@ -32,6 +32,17 @@ gresources = gnome.compile_resources(
 
 subdir('data')
 subdir('src')
+
+# The tests compile the panel's own sources. Declared here: two of them are both called Utils.vala, and only from
+# above src/ does Meson keep them apart
+test_program = executable(
+    'test-panel',
+    'tests' / 'panel-test.vala',
+    plug_files, config_file, gresources,
+    dependencies: plug_deps,
+    build_by_default: false
+)
+subdir('tests')
 subdir('po')
 
 gnome.post_install(glib_compile_schemas: true)

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Stand-ins for the desktop's schemas, holding the keys the panel reads -->
+<schemalist>
+  <schema id="org.gnome.desktop.input-sources" path="/org/gnome/desktop/input-sources/">
+    <key name="sources" type="a(ss)"><default>[('xkb', 'us')]</default></key>
+    <key name="current" type="u"><default>0</default></key>
+    <key name="xkb-options" type="as"><default>[]</default></key>
+  </schema>
+  <schema id="org.freedesktop.ibus.general" path="/org/freedesktop/ibus/general/">
+    <child name="hotkey" schema="org.freedesktop.ibus.general.hotkey"/>
+    <key name="embed-preedit-text" type="b"><default>true</default></key>
+    <key name="preload-engines" type="as"><default>[]</default></key>
+    <key name="engines-order" type="as"><default>[]</default></key>
+  </schema>
+  <schema id="org.gnome.desktop.wm.keybindings" path="/org/gnome/desktop/wm/keybindings/">
+    <key name="close" type="as"><default>['&lt;Super&gt;q']</default></key>
+    <key name="minimize" type="as"><default>['&lt;Super&gt;h']</default></key>
+    <key name="maximize" type="as"><default>[]</default></key>
+  </schema>
+  <schema id="org.gnome.mutter.keybindings" path="/org/gnome/mutter/keybindings/">
+    <key name="toggle-tiled-left" type="as"><default>['&lt;Super&gt;Left']</default></key>
+  </schema>
+  <schema id="io.elementary.desktop.wm.keybindings" path="/io/elementary/desktop/wm/keybindings/">
+    <key name="switch-input-source" type="as"><default>['&lt;Alt&gt;space']</default></key>
+    <key name="terminal" type="as"><default>['&lt;Super&gt;t']</default></key>
+  </schema>
+  <schema id="org.gnome.settings-daemon.plugins.media-keys" path="/org/gnome/settings-daemon/plugins/media-keys/">
+    <key name="www" type="as"><default>['&lt;Super&gt;b']</default></key>
+    <key name="home" type="as"><default>[]</default></key>
+  </schema>
+  <schema id="io.elementary.desktop.wingpanel.sound" path="/io/elementary/desktop/wingpanel/sound/">
+    <key name="volume-up" type="as"><default>['XF86AudioRaiseVolume']</default></key>
+  </schema>
+  <schema id="org.freedesktop.ibus.panel.emoji" path="/org/freedesktop/ibus/panel/emoji/">
+    <key name="hotkey" type="as"><default>['&lt;Control&gt;period']</default></key>
+  </schema>
+  <schema id="io.elementary.dock.keybindings" path="/io/elementary/dock/keybindings/">
+    <key name="launch-dock-1" type="s"><default>'&lt;Super&gt;1'</default></key>
+  </schema>
+  <schema id="io.elementary.settings-daemon.applications" path="/io/elementary/settings-daemon/applications/">
+    <key name="application-shortcuts" type="a(isa{sv}as)"><default>[]</default></key>
+  </schema>
+  <schema id="io.elementary.desktop.wm.behavior" path="/io/elementary/desktop/wm/behavior/">
+    <key name="overlay-action" type="s"><default>''</default></key>
+  </schema>
+  <schema id="org.gnome.desktop.a11y.applications" path="/org/gnome/desktop/a11y/applications/">
+    <key name="screen-keyboard-enabled" type="b"><default>false</default></key>
+  </schema>
+  <schema id="org.gnome.desktop.interface" path="/org/gnome/desktop/interface/">
+    <key name="cursor-blink" type="b"><default>true</default></key>
+    <key name="cursor-blink-time" type="i"><default>1200</default></key>
+    <key name="cursor-blink-timeout" type="i"><default>10</default></key>
+  </schema>
+  <schema id="org.gnome.desktop.peripherals.keyboard" path="/org/gnome/desktop/peripherals/keyboard/">
+    <key name="repeat" type="b"><default>true</default></key>
+    <key name="delay" type="u"><default>500</default></key>
+    <key name="repeat-interval" type="u"><default>30</default></key>
+  </schema>
+  <schema id="org.gnome.desktop.a11y.keyboard" path="/org/gnome/desktop/a11y/keyboard/">
+    <key name="bouncekeys-enable" type="b"><default>false</default></key>
+    <key name="bouncekeys-beep-reject" type="b"><default>false</default></key>
+    <key name="slowkeys-enable" type="b"><default>false</default></key>
+    <key name="slowkeys-beep-reject" type="b"><default>false</default></key>
+    <key name="stickykeys-enable" type="b"><default>false</default></key>
+    <key name="stickykeys-modifier-beep" type="b"><default>false</default></key>
+    <key name="togglekeys-enable" type="b"><default>false</default></key>
+    <key name="bouncekeys-delay" type="i"><default>300</default></key>
+    <key name="slowkeys-delay" type="i"><default>300</default></key>
+  </schema>
+  <schema id="com.canonical.Myna.Dictation" path="/com/canonical/Myna/Dictation/">
+    <key name="sounds" type="b"><default>true</default></key>
+    <key name="streaming-mode" type="s"><default>'batch'</default></key>
+    <key name="language" type="s"><default>''</default></key>
+  </schema>
+  <schema id="org.freedesktop.ibus.panel" path="/org/freedesktop/ibus/panel/">
+    <key name="show" type="i"><default>0</default></key>
+    <key name="lookup-table-orientation" type="i"><default>1</default></key>
+  </schema>
+  <schema id="org.freedesktop.ibus.general.hotkey" path="/org/freedesktop/ibus/general/hotkey/">
+    <key name="triggers" type="as"><default>['&lt;Super&gt;space']</default></key>
+  </schema>
+</schemalist>

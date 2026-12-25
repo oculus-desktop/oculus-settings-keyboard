@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xkbConfigRegistry>
+  <layoutList>
+    <layout>
+      <configItem><name>us</name><description>English (US)</description></configItem>
+      <variantList>
+        <variant><configItem><name>dvorak</name><description>English (Dvorak)</description></configItem></variant>
+        <variant><configItem><name>intl</name><description>English (intl.)</description></configItem></variant>
+      </variantList>
+    </layout>
+    <layout>
+      <configItem><name>fr</name><description>French</description></configItem>
+    </layout>
+    <layout>
+      <configItem><name>jp</name><description>Japanese</description></configItem>
+    </layout>
+  </layoutList>
+</xkbConfigRegistry>
