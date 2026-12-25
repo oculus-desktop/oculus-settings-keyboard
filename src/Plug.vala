@@ -20,7 +20,7 @@
 public class Keyboard.Plug : Switchboard.Plug {
     public static GLib.Settings ibus_general_settings;
 
-    private Adw.ToolbarView toolbarview;
+    private Marble.SettingsView view;
     private Gtk.Stack stack;
 
     public Plug () {
@@ -48,10 +48,13 @@ public class Keyboard.Plug : Switchboard.Plug {
     }
 
     public override Gtk.Widget get_widget () {
-        if (toolbarview == null) {
+        if (view == null) {
             Gtk.IconTheme.get_for_display (Gdk.Display.get_default ()).add_resource_path ("/com/oculusdesktop/settings/keyboard");
 
-            stack = new Gtk.Stack ();
+            view = new Marble.SettingsView.for_navigation () {
+                searchable = false
+            };
+            stack = view.stack;
             stack.add_titled (new Keyboard.LayoutPage.Page (), "layout", _("Layout"));
             stack.add_titled (new Keyboard.InputMethodPage.Page (), "inputmethod", _("Input Method"));
             stack.add_titled (new Keyboard.Shortcuts.Page (), "shortcuts", _("Shortcuts"));
@@ -59,30 +62,9 @@ public class Keyboard.Plug : Switchboard.Plug {
             if (Keyboard.Dictation.Page.available ()) {
                 stack.add_titled (new Keyboard.Dictation.Page (), "dictation", _("Dictation"));
             }
-
-            var stack_switcher = new Gtk.StackSwitcher () {
-                stack = stack
-            };
-
-            var size_group = new Gtk.SizeGroup (HORIZONTAL);
-            unowned var switcher_child = stack_switcher.get_first_child ();
-            while (switcher_child != null) {
-                size_group.add_widget (switcher_child);
-                switcher_child = switcher_child.get_next_sibling ();
-            }
-
-            var headerbar = new Adw.HeaderBar () {
-                title_widget = stack_switcher
-            };
-            headerbar.add_css_class (Granite.STYLE_CLASS_FLAT);
-
-            toolbarview = new Adw.ToolbarView () {
-                content = stack
-            };
-            toolbarview.add_top_bar (headerbar);
         }
 
-        return toolbarview;
+        return view;
     }
 
     public override void shown () {

@@ -305,7 +305,7 @@ private static void the_panel_has_its_pages () {
     var widget = plug.get_widget ();
     assert_true (plug.get_widget () == widget);
     var window = show (widget);
-    var stack = (Gtk.Stack) all (widget, typeof (Gtk.Stack))[0];
+    var stack = ((Marble.SettingsView) all (widget, typeof (Marble.SettingsView))[0]).stack;
 
     foreach (unowned var place in new string[] { "Behavior", "Input Method", "Shortcuts", "Layout" }) {
         plug.search_callback (place);
