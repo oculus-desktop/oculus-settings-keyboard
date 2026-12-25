@@ -153,18 +153,26 @@ public class Keyboard.Dictation.Page : Gtk.Box {
         box.append (progress);
         box.append (retry_button);
 
-        var content = new Gtk.Box (VERTICAL, 18);
+        var content = new Gtk.Box (VERTICAL, 18) {
+            margin_top = 12,
+            margin_end = 12,
+            margin_bottom = 12,
+            margin_start = 12
+        };
         content.append (box);
         content.append (settings_box);
 
         var clamp = new Adw.Clamp () {
             child = content,
-            margin_start = 12,
-            margin_end = 12,
-            margin_bottom = 12,
-            margin_top = 12
+            maximum_size = 600,
+            tightening_threshold = 600
         };
-        append (new Gtk.ScrolledWindow () { child = clamp, vexpand = true });
+        append (new Gtk.ScrolledWindow () {
+            child = clamp,
+            hscrollbar_policy = NEVER,
+            hexpand = true,
+            vexpand = true
+        });
 
         var settings = open_settings ();
         settings.bind ("sounds", sounds_switch, "active", DEFAULT);

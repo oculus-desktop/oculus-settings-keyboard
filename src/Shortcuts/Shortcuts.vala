@@ -84,7 +84,8 @@ namespace Keyboard.Shortcuts {
             };
 
             var switcher_frame = new Gtk.Frame (null) {
-                child = switcher_scrolled
+                child = switcher_scrolled,
+                overflow = HIDDEN
             };
 
             var stack = new Gtk.Stack () {
@@ -97,16 +98,32 @@ namespace Keyboard.Shortcuts {
             };
 
             var frame = new Gtk.Frame (null) {
-                child = stack_scrolled
+                child = stack_scrolled,
+                overflow = HIDDEN
             };
+            switcher_frame.add_css_class (Granite.STYLE_CLASS_CARD);
+            switcher_frame.add_css_class (Granite.STYLE_CLASS_ROUNDED);
+            frame.add_css_class (Granite.STYLE_CLASS_CARD);
+            frame.add_css_class (Granite.STYLE_CLASS_ROUNDED);
 
-            spacing = 12;
-            margin_start = 12;
-            margin_end = 12;
-            margin_bottom = 12;
-            margin_top = 12;
-            append (switcher_frame);
-            append (frame);
+            var box = new Gtk.Box (HORIZONTAL, 12) {
+                margin_top = 12,
+                margin_end = 12,
+                margin_bottom = 12,
+                margin_start = 12
+            };
+            box.append (switcher_frame);
+            box.append (frame);
+
+            // Both panes scroll themselves, so the tab fills the height instead of scrolling as a whole
+            var clamp = new Adw.Clamp () {
+                child = box,
+                maximum_size = 600,
+                tightening_threshold = 600,
+                hexpand = true,
+                vexpand = true
+            };
+            append (clamp);
 
             for (int id = 0; id < SectionID.CUSTOM; id++) {
                 shortcut_views += new ShortcutListBox ((SectionID) id);

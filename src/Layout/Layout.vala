@@ -154,7 +154,12 @@ public class Keyboard.LayoutPage.Page : Gtk.Box {
         grid.attach (caps_lock_label, 0, 3);
         grid.attach (caps_lock_combo, 1, 3);
 
-        var box = new Gtk.Box (VERTICAL, 18);
+        var box = new Gtk.Box (VERTICAL, 18) {
+            margin_top = 12,
+            margin_end = 12,
+            margin_bottom = 12,
+            margin_start = 12
+        };
         box.append (display);
         box.append (grid);
         box.append (stack);
@@ -162,14 +167,15 @@ public class Keyboard.LayoutPage.Page : Gtk.Box {
 
         var clamp = new Adw.Clamp () {
             child = box,
-            margin_end = 9,
-            margin_bottom = 12,
-            margin_start = 9
+            maximum_size = 600,
+            tightening_threshold = 600
         };
 
         var scrolled = new Gtk.ScrolledWindow () {
             child = clamp,
-            hscrollbar_policy = NEVER
+            hscrollbar_policy = NEVER,
+            hexpand = true,
+            vexpand = true
         };
 
         append (scrolled);

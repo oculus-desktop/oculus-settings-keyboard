@@ -218,7 +218,12 @@ public class Keyboard.Behaviour.Page : Gtk.Box {
         blink_grid.attach (label_blink_time, 0, 2);
         blink_grid.attach (scale_blink_time, 1, 2);
 
-        var box = new Gtk.Box (VERTICAL, 18);
+        var box = new Gtk.Box (VERTICAL, 18) {
+            margin_top = 12,
+            margin_end = 12,
+            margin_bottom = 12,
+            margin_start = 12
+        };
         box.append (onscreen_keyboard_grid);
         box.append (blink_grid);
         box.append (repeat_grid);
@@ -232,14 +237,15 @@ public class Keyboard.Behaviour.Page : Gtk.Box {
 
         var clamp = new Adw.Clamp () {
             child = box,
-            margin_start = 12,
-            margin_end = 12,
-            margin_bottom = 12,
-            margin_top = 12
+            maximum_size = 600,
+            tightening_threshold = 600
         };
 
         var scrolled = new Gtk.ScrolledWindow () {
-            child = clamp
+            child = clamp,
+            hscrollbar_policy = NEVER,
+            hexpand = true,
+            vexpand = true
         };
 
         append (scrolled);

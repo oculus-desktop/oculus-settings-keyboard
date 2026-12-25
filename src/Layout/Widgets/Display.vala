@@ -53,6 +53,9 @@ public class Keyboard.LayoutPage.Display : Gtk.Frame {
         box.append (actionbar);
 
         child = box;
+        overflow = HIDDEN;
+        add_css_class (Granite.STYLE_CLASS_CARD);
+        add_css_class (Granite.STYLE_CLASS_ROUNDED);
 
         add_button.clicked.connect (() => {
             var dialog = new AddLayoutDialog ();

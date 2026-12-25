@@ -143,8 +143,11 @@ public class Keyboard.InputMethodPage.Page : Gtk.Box {
         left_box.append (actionbar);
 
         var display = new Gtk.Frame (null) {
-            child = left_box
+            child = left_box,
+            overflow = HIDDEN
         };
+        display.add_css_class (Granite.STYLE_CLASS_CARD);
+        display.add_css_class (Granite.STYLE_CLASS_ROUNDED);
 
         var keyboard_shortcut_label = new Gtk.Label (_("Switch engines:")) {
             halign = Gtk.Align.END
@@ -219,11 +222,20 @@ public class Keyboard.InputMethodPage.Page : Gtk.Box {
         stack.add_named (spawn_failed_alert, "spawn_failed_view");
         stack.add_named (main_grid, "main_view");
 
-        margin_start = 12;
-        margin_end = 12;
-        margin_bottom = 12;
-        margin_top = 12;
-        append (stack);
+        stack.margin_start = 12;
+        stack.margin_end = 12;
+        stack.margin_bottom = 12;
+        stack.margin_top = 12;
+
+        // The engine list scrolls itself, so the tab fills the height instead of scrolling as a whole
+        var clamp = new Adw.Clamp () {
+            child = stack,
+            maximum_size = 600,
+            tightening_threshold = 600,
+            hexpand = true,
+            vexpand = true
+        };
+        append (clamp);
 
         set_visible_view ();
 
