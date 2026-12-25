@@ -259,17 +259,22 @@ public class Keyboard.Dictation.Page : Gtk.Box {
         retry_button.label = _("Try Again");
         metered_megabytes = 0;
         show_status (_("Checking the speech models…"));
+        var started = false;
         try {
             var status = Json.from_string (yield run ({ "oculus-myna-models", "status" })).get_object ();
             if (!status.get_boolean_member ("complete")) {
                 yield download_models ();
             }
-            show_status (_("Starting dictation…"));
-            var args = new string[] { "systemctl", "--user", "enable", "--now", UNITS[0], UNITS[1] };
-            var process = new Subprocess.newv (args, STDOUT_SILENCE | STDERR_SILENCE);
-            yield process.wait_async ();
-            if (!process.get_successful ()) {
-                throw new IOError.FAILED (_("The dictation services did not start."));
+            // It may have been turned off again during the download
+            if (on_switch.active) {
+                show_status (_("Starting dictation…"));
+                var args = new string[] { "systemctl", "--user", "enable", "--now", UNITS[0], UNITS[1] };
+                var process = new Subprocess.newv (args, STDOUT_SILENCE | STDERR_SILENCE);
+                yield process.wait_async ();
+                if (!process.get_successful ()) {
+                    throw new IOError.FAILED (_("The dictation services did not start."));
+                }
+                started = true;
             }
             progress.visible = false;
             show_status (null);
@@ -285,6 +290,11 @@ public class Keyboard.Dictation.Page : Gtk.Box {
             retry_button.visible = true;
         }
         busy = false;
+
+        // The switch was ignored while this ran
+        if (started && !on_switch.active) {
+            yield turn_off ();
+        }
     }
 
     private async void download_models () throws Error {
@@ -342,5 +352,9 @@ public class Keyboard.Dictation.Page : Gtk.Box {
             warning ("Could not stop dictation: %s", e.message);
         }
         busy = false;
+
+        if (on_switch.active) {
+            yield turn_on ();
+        }
     }
 }

@@ -482,15 +482,16 @@ private static string fake_log () {
     return contents;
 }
 
-// systemctl and oculus-myna-models, writing down what they were asked
+// systemctl and oculus-myna-models, writing down what they were asked, slowly while ~/slow exists
 private static void install_fake_programs () {
     var bin = Environment.get_variable ("HOME") + "/bin";
     DirUtils.create_with_parents (bin, 0755);
     string[,] programs = {
-        { "systemctl", "#!/bin/sh\necho \"systemctl $*\" >> \"$HOME/calls\"\n[ \"$2\" = is-enabled ] && echo disabled\nexit 0\n" },
+        { "systemctl", "#!/bin/sh\necho \"systemctl $*\" >> \"$HOME/calls\"\n[ \"$2\" = is-enabled ] && echo disabled\n" +
+            "[ -f \"$HOME/slow\" ] && sleep 0.5\nexit 0\n" },
         { "oculus-myna-models", "#!/bin/sh\necho \"models $*\" >> \"$HOME/calls\"\n" +
-            "if [ \"$1\" = status ]; then echo '{\"complete\": false}'; exit 0; fi\n" +
-            "if [ \"$2\" = --metered-ok ]; then echo '{\"fraction\": 1.0}'; exit 0; fi\n" +
+            "if [ \"$1\" = status ]; then [ -f \"$HOME/models\" ] && echo '{\"complete\": true}' || echo '{\"complete\": false}'; exit 0; fi\n" +
+            "if [ \"$2\" = --metered-ok ]; then [ -f \"$HOME/slow\" ] && sleep 0.5; touch \"$HOME/models\"; echo '{\"fraction\": 1.0}'; exit 0; fi\n" +
             "echo '{\"metered\": true, \"megabytes\": 512}'; exit 1\n" }
     };
     for (int i = 0; i < programs.length[0]; i++) {
@@ -524,11 +525,59 @@ private static void dictation_asks_before_a_metered_download () {
     wait_for (() => fake_log ().contains ("enable --now myna.service myna-server.service"), "dictation to start");
     assert_true (fake_log ().contains ("models install --metered-ok"));
     assert_true (on.active);
-    // The switch is ignored while the services are still starting
-    wait_for (() => !has_label (page, "Starting dictation…"), "dictation to have started");
 
     on.active = false;
     wait_for (() => fake_log ().contains ("disable --now"), "dictation to stop");
+}
+
+private static int logged (string call) {
+    return fake_log ().split (call).length - 1;
+}
+
+// What the switch is set to when the work it started finishes is what happens
+private static void dictation_follows_a_switch_moved_while_busy () {
+    install_fake_programs ();
+    var home = Environment.get_variable ("HOME");
+    FileUtils.remove (home + "/models");
+    var checks = logged ("is-enabled");
+    var page = new Keyboard.Dictation.Page ();
+    wait_for (() => logged ("is-enabled") > checks, "the service state");
+    var on = (Gtk.Switch) all (page, typeof (Gtk.Switch))[0];
+    on.active = true;
+    wait_for (() => has_label (page, "You're on a metered connection. The speech models are about 512 MB."),
+              "the metered warning");
+
+    var slow = home + "/slow";
+    try {
+        FileUtils.set_contents (slow, "");
+    } catch (Error e) {
+        error ("%s", e.message);
+    }
+
+    // Off while the models download: nothing is started
+    var enabled = logged ("enable --now");
+    var downloads = logged ("install --metered-ok");
+    button_saying (page, "Download Anyway").clicked ();
+    wait_for (() => logged ("install --metered-ok") > downloads, "the download");
+    on.active = false;
+    wait_for (() => !has_label (page, "Downloading the speech models. This happens once."), "the download to end");
+    assert_cmpint (logged ("enable --now"), EQ, enabled);
+    assert_false (on.active);
+
+    // Off while the services start: they are stopped again
+    var disabled = logged ("disable --now");
+    on.active = true;
+    wait_for (() => logged ("enable --now") > enabled, "dictation to start");
+    on.active = false;
+    wait_for (() => logged ("disable --now") > disabled, "dictation to stop again");
+
+    // On again while they stop: they are started again
+    enabled = logged ("enable --now");
+    on.active = true;
+    wait_for (() => logged ("enable --now") > enabled, "dictation to start again");
+    assert_true (on.active);
+    FileUtils.remove (slow);
+    wait_for (() => !has_label (page, "Starting dictation…"), "dictation to have started");
 }
 
 public static int main (string[] args) {
@@ -557,5 +606,6 @@ public static int main (string[] args) {
     Test.add_func ("/shortcuts/rows", shortcut_rows_disable_reset_and_capture);
     Test.add_func ("/shortcuts/custom", custom_shortcuts_are_listed_and_removed);
     Test.add_func ("/dictation/metered", dictation_asks_before_a_metered_download);
+    Test.add_func ("/dictation/switch-while-busy", dictation_follows_a_switch_moved_while_busy);
     return Test.run ();
 }
