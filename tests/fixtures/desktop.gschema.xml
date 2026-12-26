@@ -23,6 +23,12 @@
   <schema id="io.elementary.desktop.wm.keybindings" path="/io/elementary/desktop/wm/keybindings/">
     <key name="switch-input-source" type="as"><default>['&lt;Alt&gt;space']</default></key>
     <key name="terminal" type="as"><default>['&lt;Super&gt;t']</default></key>
+    <key name="switch-to-workspace-end" type="as"><default>['&lt;Super&gt;End']</default></key>
+    <key name="switch-to-workspace-last" type="as"><default>['&lt;Super&gt;End']</default></key>
+  </schema>
+  <!-- The keys as an older Gala has them -->
+  <schema id="test.older-gala.keybindings" path="/test/older-gala/">
+    <key name="switch-to-workspace-last" type="as"><default>['&lt;Super&gt;End']</default></key>
   </schema>
   <schema id="org.gnome.settings-daemon.plugins.media-keys" path="/org/gnome/settings-daemon/plugins/media-keys/">
     <key name="www" type="as"><default>['&lt;Super&gt;b']</default></key>

@@ -116,7 +116,9 @@ namespace Keyboard.Shortcuts {
             add_action (SectionID.WORKSPACES, Schema.WM, _("Switch left"), "switch-to-workspace-left");
             add_action (SectionID.WORKSPACES, Schema.WM, _("Switch right"), "switch-to-workspace-right");
             add_action (SectionID.WORKSPACES, Schema.GALA, _("Switch to first"), "switch-to-workspace-first");
-            add_action (SectionID.WORKSPACES, Schema.GALA, _("Switch to new"), "switch-to-workspace-last");
+            var source = SettingsSchemaSource.get_default ();
+            var gala = source != null ? source.lookup ("io.elementary.desktop.wm.keybindings", true) : null;
+            add_action (SectionID.WORKSPACES, Schema.GALA, _("Switch to new"), new_workspace_key (gala));
             add_action (SectionID.WORKSPACES, Schema.WM, _("Switch to workspace 1"), "switch-to-workspace-1");
             add_action (SectionID.WORKSPACES, Schema.WM, _("Switch to workspace 2"), "switch-to-workspace-2");
             add_action (SectionID.WORKSPACES, Schema.WM, _("Switch to workspace 3"), "switch-to-workspace-3");
@@ -216,6 +218,12 @@ namespace Keyboard.Shortcuts {
             custom_group = Group ();
             custom_group.icon_name = "applications-other";
             custom_group.label = _("Custom");
+        }
+
+        // Gala renamed this key, as Mutter owns the old name. The Gala that is installed may be from either side of that.
+        public static unowned string new_workspace_key (SettingsSchema? gala) {
+            return gala != null && gala.has_key ("switch-to-workspace-end")
+                ? "switch-to-workspace-end" : "switch-to-workspace-last";
         }
 
         public void add_action (SectionID section_id, Schema schema, string action, string key) {

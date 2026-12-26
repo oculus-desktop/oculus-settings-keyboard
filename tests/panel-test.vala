@@ -183,6 +183,12 @@ private static void only_shortcuts_that_exist_are_listed () {
     // The stand-in schemas do not have it
     assert_false (keys.find_with_equal_func ("toggle-above", str_equal));
 
+    // Listed once, under Gala's new name
+    assert_true (keys.find_with_equal_func ("switch-to-workspace-end", str_equal));
+    assert_false (keys.find_with_equal_func ("switch-to-workspace-last", str_equal));
+    var older = SettingsSchemaSource.get_default ().lookup ("test.older-gala.keybindings", true);
+    assert_cmpstr (Keyboard.Shortcuts.ShortcutsList.new_workspace_key (older), EQ, "switch-to-workspace-last");
+
     var settings = Keyboard.Shortcuts.Settings.get_default ();
     assert_false (settings.valid (Keyboard.Shortcuts.Schema.COUNT, "close"));
     assert_false (settings.valid (Keyboard.Shortcuts.Schema.WM, "nothing"));
