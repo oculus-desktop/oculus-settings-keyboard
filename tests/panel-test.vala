@@ -110,7 +110,6 @@ private static void changes_from_outside_are_read () {
     settings.active_index = 7;
     assert_cmpstr (settings.active_input_source.name, EQ, "jp");
     settings.disconnect (handler);
-    gsettings.reset ("sources");
 }
 
 private static void xkb_options_keep_each_other () {
@@ -139,7 +138,6 @@ private static void xkb_options_keep_each_other () {
     // Another program changing the option is picked up
     gsettings.set_strv ("xkb-options", { "caps:none" });
     assert_cmpstr (modifier.get_active_command (), EQ, "caps:none");
-    gsettings.reset ("xkb-options");
 }
 
 private static void layout_names_come_from_the_rules () {
@@ -221,7 +219,6 @@ private static void conflicts_name_who_has_the_keys () {
     assert_false (Keyboard.Shortcuts.ConflictsManager.shortcut_conflicts (
         new Keyboard.Shortcuts.Shortcut.parse ("<Super>y"), out name, out group
     ));
-    conflicts.reset ("application-shortcuts");
 }
 
 private static void collect (Gtk.Widget root, Type type, GenericArray<Gtk.Widget> into) {
@@ -274,15 +271,18 @@ private static Gtk.Button button_saying (Gtk.Widget root, string text) {
     error ("No button says %s", text);
 }
 
-private static Gtk.Window show (Gtk.Widget child) {
+// The windows a case opened, closed by its tear down
+private static GenericArray<Gtk.Window> shown;
+
+private static void show (Gtk.Widget child) {
     var window = new Gtk.Window () {
         child = child,
         default_width = 900,
         default_height = 700
     };
     window.present ();
+    shown.add (window);
     wait_for (() => child.get_mapped (), "the page to appear");
-    return window;
 }
 
 private static void release_key (Gtk.Widget row, uint keyval, Gdk.ModifierType state) {
@@ -310,7 +310,7 @@ private static void the_panel_has_its_pages () {
     var plug = panel_plug ();
     var widget = plug.get_widget ();
     assert_true (plug.get_widget () == widget);
-    var window = show (widget);
+    show (widget);
     var stack = ((Marble.SettingsView) all (widget, typeof (Marble.SettingsView))[0]).stack;
 
     foreach (unowned var place in new string[] { "Behavior", "Input Method", "Shortcuts", "Layout" }) {
@@ -328,8 +328,6 @@ private static void the_panel_has_its_pages () {
         done = true;
     });
     wait_for (() => done, "the search");
-    window.child = null;
-    window.destroy ();
 }
 
 private static void behavior_switches_follow_the_settings () {
@@ -353,9 +351,6 @@ private static void behavior_switches_follow_the_settings () {
     }
 
     assert_true (found);
-    repeat.reset ("repeat");
-    repeat.reset ("delay");
-    a11y.reset ("stickykeys-enable");
 }
 
 private static void layouts_can_be_reordered_and_removed () {
@@ -408,14 +403,12 @@ private static void layout_options_write_xkb_options () {
     assert_cmpstr (behavior.get_string ("overlay-action"), EQ, "");
     overlay.active = 1;
     assert_true (behavior.get_string ("overlay-action").has_suffix ("app-launcher"));
-    sources.reset ("xkb-options");
-    behavior.reset ("overlay-action");
 }
 
 private static void shortcut_rows_disable_reset_and_capture () {
     var keys = new GLib.Settings ("org.gnome.desktop.wm.keybindings");
     var plug = panel_plug ();
-    var window = show (plug.get_widget ());
+    show (plug.get_widget ());
     plug.search_callback ("Shortcuts");
     var page = (Keyboard.Shortcuts.Page) all (plug.get_widget (), typeof (Keyboard.Shortcuts.Page))[0];
     wait_for (() => has_label (page, "Close"), "the shortcuts");
@@ -449,9 +442,6 @@ private static void shortcut_rows_disable_reset_and_capture () {
     }
 
     assert_true (refused);
-    keys.reset ("close");
-    window.child = null;
-    window.destroy ();
 }
 
 private static void custom_shortcuts_are_listed_and_removed () {
@@ -460,7 +450,7 @@ private static void custom_shortcuts_are_listed_and_removed () {
         "[(1, 'run-backup', @a{sv} {}, ['<Super>u']), (0, 'org.example.Editor.desktop', @a{sv} {}, @as [])]"
     ));
     var list = new Keyboard.Shortcuts.CustomShortcutListBox ();
-    var window = show (list);
+    show (list);
     var command = row_with (list, "run-backup");
     assert_true (has_label (command, "U"));
     assert_true (has_label (row_with (list, "Editor"), "Disabled"));
@@ -473,8 +463,6 @@ private static void custom_shortcuts_are_listed_and_removed () {
     assert_false (settings.get_value ("application-shortcuts").print (false).contains ("<Super>j"));
     button_saying (menu.popover, "Remove").clicked ();
     assert_cmpuint ((uint) settings.get_value ("application-shortcuts").n_children (), EQ, 1);
-    settings.reset ("application-shortcuts");
-    window.destroy ();
 }
 
 private static string fake_log () {
@@ -515,7 +503,6 @@ private static void install_fake_programs () {
 }
 
 private static void dictation_asks_before_a_metered_download () {
-    install_fake_programs ();
     assert_true (Keyboard.Dictation.Page.available ());
     var page = new Keyboard.Dictation.Page ();
     wait_for (() => fake_log ().contains ("is-enabled"), "the service state");
@@ -542,9 +529,7 @@ private static int logged (string call) {
 
 // What the switch is set to when the work it started finishes is what happens
 private static void dictation_follows_a_switch_moved_while_busy () {
-    install_fake_programs ();
     var home = Environment.get_variable ("HOME");
-    FileUtils.remove (home + "/models");
     var checks = logged ("is-enabled");
     var page = new Keyboard.Dictation.Page ();
     wait_for (() => logged ("is-enabled") > checks, "the service state");
@@ -586,6 +571,83 @@ private static void dictation_follows_a_switch_moved_while_busy () {
     wait_for (() => !has_label (page, "Starting dictation…"), "dictation to have started");
 }
 
+// The stand-in schemas the cases change
+private const string[] CHANGED_SCHEMAS = {
+    "org.gnome.desktop.input-sources", "org.freedesktop.ibus.general", "org.gnome.desktop.wm.keybindings",
+    "io.elementary.desktop.wm.behavior", "io.elementary.settings-daemon.applications",
+    "org.gnome.desktop.a11y.keyboard", "org.gnome.desktop.peripherals.keyboard"
+};
+
+// The fixture of every case: default settings before and after, and no window left open
+private static void case_up () {
+    foreach (unowned var id in CHANGED_SCHEMAS) {
+        var settings = new GLib.Settings (id);
+        string[] keys = settings.settings_schema.list_keys ();
+        foreach (unowned var key in keys) {
+            settings.reset (key);
+        }
+    }
+
+    shown = new GenericArray<Gtk.Window> ();
+}
+
+private static void case_down () {
+    for (int i = 0; i < shown.length; i++) {
+        // The shared panel's widget outlives the window it was shown in
+        shown[i].child = null;
+        shown[i].destroy ();
+    }
+
+    case_up ();
+}
+
+private static void remove_tree (string path) {
+    if (FileUtils.test (path, FileTest.IS_DIR) && !FileUtils.test (path, FileTest.IS_SYMLINK)) {
+        try {
+            var dir = Dir.open (path);
+            unowned string? name;
+            while ((name = dir.read_name ()) != null) {
+                remove_tree (Path.build_filename (path, name));
+            }
+        } catch (FileError e) {
+            error ("%s", e.message);
+        }
+    }
+
+    FileUtils.remove (path);
+}
+
+// The dictation cases also have stand-in programs, first on PATH, and none of an earlier case's traces
+private static string original_path;
+
+private static void dictation_up () {
+    case_up ();
+    original_path = Environment.get_variable ("PATH");
+    install_fake_programs ();
+}
+
+private static void dictation_down () {
+    Environment.set_variable ("PATH", original_path, true);
+    var home = Environment.get_variable ("HOME");
+    foreach (unowned var name in new string[] { "bin", "calls", "models", "slow" }) {
+        remove_tree (home + "/" + name);
+    }
+
+    case_down ();
+}
+
+private static void add_case (string path, owned TestFixtureFunc test) {
+    var parts = path.split ("/");
+    var suite = new TestSuite (parts[1]);
+    if (parts[1] == "dictation") {
+        suite.add (new TestCase (parts[2], dictation_up, (owned) test, dictation_down));
+    } else {
+        suite.add (new TestCase (parts[2], case_up, (owned) test, case_down));
+    }
+
+    TestSuite.get_root ().add_suite ((owned) suite);
+}
+
 public static int main (string[] args) {
     string home;
     if (!set_up (ref args, out home)) {
@@ -598,20 +660,22 @@ public static int main (string[] args) {
     Adw.init ();
     Granite.init ();
     Test.add_func ("/input-source/round-trip", input_sources_round_trip);
-    Test.add_func ("/source-settings/layouts", layouts_are_kept_in_the_settings);
-    Test.add_func ("/source-settings/outside-changes", changes_from_outside_are_read);
-    Test.add_func ("/xkb-modifier/options", xkb_options_keep_each_other);
-    Test.add_func ("/xkb-layouts/names", layout_names_come_from_the_rules);
-    Test.add_func ("/shortcut/parse", shortcuts_parse_and_read_back);
-    Test.add_func ("/shortcuts/list", only_shortcuts_that_exist_are_listed);
-    Test.add_func ("/shortcuts/conflicts", conflicts_name_who_has_the_keys);
-    Test.add_func ("/plug/pages", the_panel_has_its_pages);
-    Test.add_func ("/behavior/bindings", behavior_switches_follow_the_settings);
-    Test.add_func ("/layout/display", layouts_can_be_reordered_and_removed);
-    Test.add_func ("/layout/options", layout_options_write_xkb_options);
-    Test.add_func ("/shortcuts/rows", shortcut_rows_disable_reset_and_capture);
-    Test.add_func ("/shortcuts/custom", custom_shortcuts_are_listed_and_removed);
-    Test.add_func ("/dictation/metered", dictation_asks_before_a_metered_download);
-    Test.add_func ("/dictation/switch-while-busy", dictation_follows_a_switch_moved_while_busy);
-    return Test.run ();
+    add_case ("/source-settings/layouts", layouts_are_kept_in_the_settings);
+    add_case ("/source-settings/outside-changes", changes_from_outside_are_read);
+    add_case ("/xkb-modifier/options", xkb_options_keep_each_other);
+    add_case ("/xkb-layouts/names", layout_names_come_from_the_rules);
+    add_case ("/shortcut/parse", shortcuts_parse_and_read_back);
+    add_case ("/shortcuts/list", only_shortcuts_that_exist_are_listed);
+    add_case ("/shortcuts/conflicts", conflicts_name_who_has_the_keys);
+    add_case ("/plug/pages", the_panel_has_its_pages);
+    add_case ("/behavior/bindings", behavior_switches_follow_the_settings);
+    add_case ("/layout/display", layouts_can_be_reordered_and_removed);
+    add_case ("/layout/options", layout_options_write_xkb_options);
+    add_case ("/shortcuts/rows", shortcut_rows_disable_reset_and_capture);
+    add_case ("/shortcuts/custom", custom_shortcuts_are_listed_and_removed);
+    add_case ("/dictation/metered", dictation_asks_before_a_metered_download);
+    add_case ("/dictation/switch-while-busy", dictation_follows_a_switch_moved_while_busy);
+    var result = Test.run ();
+    remove_tree (home);
+    return result;
 }
