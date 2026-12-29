@@ -49,7 +49,7 @@ public class Keyboard.InputMethodPage.InstallEngineDialog : Granite.MessageDialo
             margin_bottom = 6,
             margin_start = 6
         };
-        back_button.add_css_class (Granite.STYLE_CLASS_BACK_BUTTON);
+        back_button.add_css_class ("back-button");
 
         var language_title = new Gtk.Label ("");
 
@@ -76,7 +76,7 @@ public class Keyboard.InputMethodPage.InstallEngineDialog : Granite.MessageDialo
         };
 
         var engine_list_box = new Gtk.Box (VERTICAL, 0);
-        engine_list_box.add_css_class (Granite.STYLE_CLASS_VIEW);
+        engine_list_box.add_css_class ("view");
         engine_list_box.append (language_header);
         engine_list_box.append (new Gtk.Separator (HORIZONTAL));
         engine_list_box.append (scrolled);
@@ -98,7 +98,7 @@ public class Keyboard.InputMethodPage.InstallEngineDialog : Granite.MessageDialo
 
         var install_button = add_button (_("Install"), Gtk.ResponseType.OK);
         install_button.sensitive = false;
-        install_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        install_button.add_css_class ("suggested-action");
 
         languages_list.row_activated.connect ((row) => {
             leaflet.visible_child = engine_list_box;

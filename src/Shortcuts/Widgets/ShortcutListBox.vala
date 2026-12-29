@@ -89,7 +89,7 @@ private class Keyboard.Shortcuts.ShortcutListBox : Gtk.Box {
             status_label = new Gtk.Label (_("Disabled")) {
                 halign = Gtk.Align.END
             };
-            status_label.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+            status_label.add_css_class ("dim-label");
 
             keycap_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
                 valign = Gtk.Align.CENTER,
@@ -105,18 +105,18 @@ private class Keyboard.Shortcuts.ShortcutListBox : Gtk.Box {
             var set_accel_button = new Gtk.Button () {
                 child = new Gtk.Label (_("Set New Shortcut")) { halign = START }
             };
-            set_accel_button.add_css_class (Granite.STYLE_CLASS_MENUITEM);
+            set_accel_button.add_css_class ("menuitem");
 
             reset_button = new Gtk.Button () {
                 child = new Gtk.Label (_("Reset to Default")) { halign = START }
             };
-            reset_button.add_css_class (Granite.STYLE_CLASS_MENUITEM);
+            reset_button.add_css_class ("menuitem");
 
             clear_button = new Gtk.Button () {
                 child = new Gtk.Label (_("Disable")) { halign = START }
             };
             clear_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
-            clear_button.add_css_class (Granite.STYLE_CLASS_MENUITEM);
+            clear_button.add_css_class ("menuitem");
 
             var set_accel_item = new GLib.MenuItem (null, null);
             set_accel_item.set_attribute_value ("custom", "set-accel-button");

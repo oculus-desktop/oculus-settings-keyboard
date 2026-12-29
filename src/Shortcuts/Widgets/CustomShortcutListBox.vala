@@ -29,14 +29,14 @@ class Keyboard.Shortcuts.CustomShortcutListBox : Gtk.Box {
             margin_top = 3,
             margin_bottom = 3
         };
-        add_button.add_css_class (Granite.STYLE_CLASS_FLAT);
+        add_button.add_css_class ("flat");
 
         add_button_label.mnemonic_widget = add_button;
 
         var actionbar = new Gtk.ActionBar () {
             hexpand = true
         };
-        actionbar.add_css_class (Granite.STYLE_CLASS_FLAT);
+        actionbar.add_css_class ("flat");
         actionbar.pack_start (add_button);
 
         orientation = VERTICAL;

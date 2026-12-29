@@ -29,7 +29,7 @@ public class Keyboard.LayoutPage.Display : Gtk.Frame {
             selection_mode = Gtk.SelectionMode.BROWSE,
             hexpand = true
         };
-        list.add_css_class (Granite.STYLE_CLASS_RICH_LIST);
+        list.add_css_class ("rich-list");
 
         var add_button_label = new Gtk.Label (_("Add Keyboard Layout…"));
 
@@ -40,13 +40,13 @@ public class Keyboard.LayoutPage.Display : Gtk.Frame {
         var add_button = new Gtk.Button () {
             child = add_button_box
         };
-        add_button.add_css_class (Granite.STYLE_CLASS_FLAT);
+        add_button.add_css_class ("flat");
 
         add_button_label.mnemonic_widget = add_button;
 
         var actionbar = new Gtk.ActionBar ();
         actionbar.pack_start (add_button);
-        actionbar.add_css_class (Granite.STYLE_CLASS_FLAT);
+        actionbar.add_css_class ("flat");
 
         var box = new Gtk.Box (VERTICAL, 0);
         box.append (list);
@@ -54,8 +54,8 @@ public class Keyboard.LayoutPage.Display : Gtk.Frame {
 
         child = box;
         overflow = HIDDEN;
-        add_css_class (Granite.STYLE_CLASS_CARD);
-        add_css_class (Granite.STYLE_CLASS_ROUNDED);
+        add_css_class ("card");
+        add_css_class ("rounded");
 
         add_button.clicked.connect (() => {
             var dialog = new AddLayoutDialog ();

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="addon">
   <id>com.oculusdesktop.settings.keyboard</id>
-  <extends>com.oculusdesktop.settings</extends>
+  <extends>org.orbylis.settings</extends>
   <translation type="gettext">com.oculusdesktop.settings.keyboard</translation>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0+</project_license>

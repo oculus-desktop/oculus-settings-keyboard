@@ -65,7 +65,7 @@ namespace Keyboard.Shortcuts {
             unowned var list = Shortcuts.ShortcutsList.get_default ();
 
             section_switcher = new Gtk.ListBox ();
-            section_switcher.add_css_class (Granite.STYLE_CLASS_RICH_LIST);
+            section_switcher.add_css_class ("rich-list");
             section_switcher.append (new SwitcherRow (list.windows_group));
             section_switcher.append (new SwitcherRow (list.workspaces_group));
             section_switcher.append (new SwitcherRow (list.screenshot_group));
@@ -101,10 +101,10 @@ namespace Keyboard.Shortcuts {
                 child = stack_scrolled,
                 overflow = HIDDEN
             };
-            switcher_frame.add_css_class (Granite.STYLE_CLASS_CARD);
-            switcher_frame.add_css_class (Granite.STYLE_CLASS_ROUNDED);
-            frame.add_css_class (Granite.STYLE_CLASS_CARD);
-            frame.add_css_class (Granite.STYLE_CLASS_ROUNDED);
+            switcher_frame.add_css_class ("card");
+            switcher_frame.add_css_class ("rounded");
+            frame.add_css_class ("card");
+            frame.add_css_class ("rounded");
 
             var box = new Gtk.Box (HORIZONTAL, 12) {
                 margin_top = 12,

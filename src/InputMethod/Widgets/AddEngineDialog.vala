@@ -66,7 +66,7 @@ public class Keyboard.InputMethodPage.AddEngineDialog : Granite.Dialog {
             margin_start = 10,
             margin_end = 10
         };
-        frame.add_css_class (Granite.STYLE_CLASS_VIEW);
+        frame.add_css_class ("view");
 
         get_content_area ().append (frame);
 
@@ -75,7 +75,7 @@ public class Keyboard.InputMethodPage.AddEngineDialog : Granite.Dialog {
         var cancel_button = add_button (_("Cancel"), Gtk.ResponseType.CANCEL);
 
         var add_button = add_button (_("Add Engine"), Gtk.ResponseType.ACCEPT);
-        add_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        add_button.add_css_class ("suggested-action");
 
         listbox.row_activated.connect (trigger_add_engine);
 

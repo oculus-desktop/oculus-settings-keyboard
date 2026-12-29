@@ -53,7 +53,7 @@ public class Keyboard.InputMethodPage.Page : Gtk.Box {
             halign = Gtk.Align.CENTER,
             valign = Gtk.Align.CENTER
         };
-        no_daemon_runnning_alert.remove_css_class (Granite.STYLE_CLASS_VIEW);
+        no_daemon_runnning_alert.remove_css_class ("view");
 
         var ibus_button = no_daemon_runnning_alert.append_button (
             new ThemedIcon ("ibus-setup"),
@@ -111,7 +111,7 @@ public class Keyboard.InputMethodPage.Page : Gtk.Box {
         var add_button = new Gtk.Button () {
             child = add_button_box
         };
-        add_button.add_css_class (Granite.STYLE_CLASS_FLAT);
+        add_button.add_css_class ("flat");
 
         add_button_label.mnemonic_widget = add_button;
 
@@ -134,7 +134,7 @@ public class Keyboard.InputMethodPage.Page : Gtk.Box {
         };
 
         var actionbar = new Gtk.ActionBar ();
-        actionbar.add_css_class (Granite.STYLE_CLASS_FLAT);
+        actionbar.add_css_class ("flat");
         actionbar.pack_start (add_button);
         actionbar.pack_start (remove_button);
 
@@ -146,8 +146,8 @@ public class Keyboard.InputMethodPage.Page : Gtk.Box {
             child = left_box,
             overflow = HIDDEN
         };
-        display.add_css_class (Granite.STYLE_CLASS_CARD);
-        display.add_css_class (Granite.STYLE_CLASS_ROUNDED);
+        display.add_css_class ("card");
+        display.add_css_class ("rounded");
 
         var keyboard_shortcut_label = new Gtk.Label (_("Switch engines:")) {
             halign = Gtk.Align.END

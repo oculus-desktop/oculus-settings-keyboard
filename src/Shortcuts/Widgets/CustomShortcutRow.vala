@@ -80,7 +80,7 @@ private class Keyboard.Shortcuts.CustomShortcutRow : Gtk.ListBoxRow {
             hexpand = true,
             xalign = 0
         };
-        app_comment.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
+        app_comment.add_css_class ("small-label");
 
         var app_grid = new Gtk.Grid () {
             column_spacing = 6,
@@ -93,7 +93,7 @@ private class Keyboard.Shortcuts.CustomShortcutRow : Gtk.ListBoxRow {
         status_label = new Gtk.Label (_("Disabled")) {
             halign = END
         };
-        status_label.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+        status_label.add_css_class ("dim-label");
 
         keycap_box = new Gtk.Box (HORIZONTAL, 6) {
             valign = CENTER,
@@ -122,19 +122,19 @@ private class Keyboard.Shortcuts.CustomShortcutRow : Gtk.ListBoxRow {
         var set_accel_button = new Gtk.Button () {
             child = new Gtk.Label (_("Set New Shortcut")) { halign = START }
         };
-        set_accel_button.add_css_class (Granite.STYLE_CLASS_MENUITEM);
+        set_accel_button.add_css_class ("menuitem");
 
         clear_button = new Gtk.Button () {
             child = new Gtk.Label (_("Disable")) { halign = START }
         };
         clear_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
-        clear_button.add_css_class (Granite.STYLE_CLASS_MENUITEM);
+        clear_button.add_css_class ("menuitem");
 
         var remove_button = new Gtk.Button () {
             child = new Gtk.Label (_("Remove")) { halign = START }
         };
         remove_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
-        remove_button.add_css_class (Granite.STYLE_CLASS_MENUITEM);
+        remove_button.add_css_class ("menuitem");
 
         var set_accel_item = new GLib.MenuItem (null, null);
         set_accel_item.set_attribute_value ("custom", "set-accel-button");

@@ -77,7 +77,7 @@ public class Keyboard.LayoutPage.AddLayoutDialog : Granite.Dialog {
             margin_bottom = 6,
             margin_start = 6
         };
-        back_button.add_css_class (Granite.STYLE_CLASS_BACK_BUTTON);
+        back_button.add_css_class ("back-button");
 
         var layout_list_title = new Gtk.Label (null) {
             ellipsize = Pango.EllipsizeMode.END,
@@ -145,13 +145,13 @@ public class Keyboard.LayoutPage.AddLayoutDialog : Granite.Dialog {
             margin_start = 10,
             margin_end = 10
         };
-        frame.add_css_class (Granite.STYLE_CLASS_VIEW);
+        frame.add_css_class ("view");
 
         var button_cancel = add_button (_("Cancel"), Gtk.ResponseType.CANCEL);
 
         var button_add = add_button (_("Add Layout"), Gtk.ResponseType.ACCEPT);
         button_add.sensitive = false;
-        button_add.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        button_add.add_css_class ("suggested-action");
 
         deletable = false;
         modal = true;

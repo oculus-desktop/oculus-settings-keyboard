@@ -374,7 +374,7 @@ private static void layouts_can_be_reordered_and_removed () {
 private static void layout_options_write_xkb_options () {
     var sources = new GLib.Settings ("org.gnome.desktop.input-sources");
     var behavior = new GLib.Settings ("io.elementary.desktop.wm.behavior");
-    behavior.set_string ("overlay-action", "com.oculusdesktop.wingpanel --toggle-indicator=app-launcher");
+    behavior.set_string ("overlay-action", "org.orbylis.panel --toggle-indicator=app-launcher");
     var page = new Keyboard.LayoutPage.Page ();
 
     var combos = all (page, typeof (Gtk.ComboBoxText));

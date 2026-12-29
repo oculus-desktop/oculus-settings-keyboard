@@ -48,7 +48,7 @@ plug_files = files(
     'Plug.vala'
 )
 
-switchboard_dep = dependency('switchboard-3')
+switchboard_dep = dependency('orbylissettings')
 switchboard_plugsdir = switchboard_dep.get_pkgconfig_variable('plugsdir', define_variable: ['libdir', libdir])
 
 posix_dep = meson.get_compiler('vala').find_library('posix')
@@ -62,8 +62,8 @@ plug_deps = [
     dependency('glib-2.0'),
     dependency('gio-2.0'),
     dependency('gobject-2.0'),
-    dependency('granite-7'),
-    dependency('marble-7'),
+    dependency('granite-9'),
+    dependency('marble-9'),
     dependency('marble-core-1'),  # for the types in Marble's vapi
     dependency('gtk4'),
     dependency('libadwaita-1'),
